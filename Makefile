@@ -1,14 +1,16 @@
 .PHONY : build test publish
 .DEFAULT_GOAL := build
 
+DIST_NAME := docker_tasks
+
 build:
-	poetry build
+	uv build
 
 tests:
-	poetry run pytest
+	uv run pytest
 
 publish:
-	poetry publish
+	uv publish "dist/$(DIST_NAME)-$$(uv version --short)"*
 
 
 

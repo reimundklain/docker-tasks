@@ -7,27 +7,23 @@
   outputs = { self, nixpkgs, flake-utils }:
     flake-utils.lib.eachDefaultSystem (system:
       let
-        pythonEnv = pkgs.python311;
-        poetryEnv = (pkgs.poetry.override { python3 = pythonEnv; });
-        pkgs = import nixpkgs { 
-          inherit system; 
-          overlays = [
-            (final: prev: rec {
-              nodejs = prev.nodejs-18_x;
-            })
-          ];
-            
-        }; 
+        pythonEnv = pkgs.python314;
+        pkgs = import nixpkgs { inherit system; };
      in
       {
         devShells.default = pkgs.mkShell {
           #LD_LIBRARY_PATH="${pkgs.stdenv.cc.cc.lib}/lib/";
           nativeBuildInputs = with pkgs; [
             pythonEnv
-            poetryEnv
+            uv
+            ruff
             pre-commit
             nodejs
           ];
+
+          # uv-managed Python builds are generic Linux binaries that do not run on NixOS.
+          UV_PYTHON_PREFERENCE = "only-system";
+          UV_PYTHON_DOWNLOADS = "never";
         };
       });
 }

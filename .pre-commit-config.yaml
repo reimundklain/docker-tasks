@@ -4,17 +4,21 @@ repos:
   #  rev: master
   #  hooks:
   #    - id: isort
-  - repo: https://github.com/pycqa/isort
-    rev: 5.12.0
+  # ruff comes from the Nix dev shell: the PyPI ruff binary does not run on NixOS.
+  - repo: local
     hooks:
-      - id: isort
-        args: ["--profile", "black"]
-
-  - repo: https://github.com/python/black
-    rev: 23.10.1
-    hooks:
-      - id: black
-        language_version: python3.11
+      - id: ruff-check
+        name: ruff check
+        entry: ruff check --force-exclude --fix
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
+      - id: ruff-format
+        name: ruff format
+        entry: ruff format --force-exclude
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
 
   #- repo: https://github.com/pre-commit/mirrors-mypy
   #  rev: v0.770
@@ -22,21 +26,14 @@ repos:
   #    - id: mypy
   #      language_version: python3.7
 
-  - repo: https://github.com/pycqa/flake8
-    rev: 6.1.0
-    hooks:
-      - id: flake8
-        exclude: (^tests|^alembic)
-
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.5.0
+    rev: v6.0.0
     hooks:
       - id: check-added-large-files
         args: ["--maxkb=1000"]
-      - id: fix-encoding-pragma
       #- id: flake8
 
   - repo: https://github.com/pre-commit/mirrors-prettier
-    rev: v3.0.3
+    rev: v3.1.0
     hooks:
       - id: prettier
