@@ -28,6 +28,9 @@ nix flake check                                 # evaluate all flake outputs
 uv run docker-tasks -c docker-tasks.yml -v      # run against the local Docker socket
 ```
 
+CI (`.github/workflows/ci.yml`) runs `nix flake check`, `nix build` (`flake check` only evaluates
+the package, it does not build or test it) and all pre-commit hooks in the dev shell.
+
 Running the CLI executes real commands in **every matching running container** on the host
 (the sample `docker-tasks.yml` includes a `pg_dump`). Don't run it to "try things out".
 
