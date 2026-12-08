@@ -197,8 +197,8 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "docker", specifier = ">=7.2.0" },
-    { name = "pyyaml", specifier = ">=6.0.4" },
+    { name = "docker", specifier = ">=7.1.0" },
+    { name = "pyyaml", specifier = ">=6.0.1" },
 ]
 
 [package.metadata.requires-dev]

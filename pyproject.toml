@@ -7,8 +7,8 @@ license = { text = "BSD" }
 readme = "README.rst"
 requires-python = ">=3.11"
 dependencies = [
-    "docker>=7.2.0",
-    "pyyaml>=6.0.4",
+    "docker>=7.1.0",
+    "pyyaml>=6.0.1",
 ]
 
 [project.scripts]
