@@ -16,8 +16,11 @@ def main():
     with open(args.config) as fd:
         config = yaml.safe_load(fd.read())
     c = APIClient(args.docker_host)
-    for container in c.containers():
-        execute(c, config, container)
+    failures = sum(execute(c, config, container) for container in c.containers())
+    if failures:
+        log.error(f"{failures} command(s) failed")
+        return 1
+    return 0
 
 
 def setup(args):
@@ -32,7 +35,7 @@ def execute(c, config, container):
     :param c: docker client
     :param config: config dict
     :param container: container dict
-    :return: None
+    :return: number of failed commands
     """
     cid = container["Id"]
     sid = cid[:12]
@@ -48,18 +51,39 @@ def execute(c, config, container):
         log.debug(
             f"{sid}: image: '{image}' version: '{version}' name: '{names}' command: 'None'"
         )
-        return
+        return 0
 
     parse_commands(app, version, commands)
 
+    failures = 0
     for command in commands:
-        cmd = command
         log.debug(f"{sid}: image: '{image}' version: '{version}' names: '{names}'")
         log.debug(f"{sid}: command: '{command}'")
-        e = c.exec_create(cid, cmd)
-        for o in c.exec_start(e, stream=True):
-            for l in o.splitlines():
-                log.info("{}: {}".format(sid, l.decode("utf-8")))
+        if not run_command(c, cid, command):
+            failures += 1
+    return failures
+
+
+def run_command(c, cid, command):
+    """
+    Run one command via docker exec, stream its output and check its exit code
+
+    :param c: docker client
+    :param cid: container id
+    :param command: command string
+    :return: True if the command exited with 0
+    """
+    sid = cid[:12]
+    e = c.exec_create(cid, command)
+    for o in c.exec_start(e, stream=True):
+        for l in o.splitlines():
+            log.info("{}: {}".format(sid, l.decode("utf-8")))
+
+    exit_code = c.exec_inspect(e)["ExitCode"]
+    if exit_code == 0:
+        return True
+    log.error(f"{sid}: command '{command}' failed with exit code {exit_code}")
+    return False
 
 
 def parse_commands(container, version, commands):

@@ -65,6 +65,9 @@ docker-tasks --config /etc/docker-tasks.yml
 
 Command output is logged line by line, prefixed with the short container ID.
 
+Every command runs even if an earlier one fails. Afterwards `docker-tasks` exits with status 1
+if any command exited nonzero, so cron or systemd can report the failure.
+
 To run it periodically, add a cron entry, for example daily at 03:00:
 
 ```cron

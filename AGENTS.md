@@ -51,6 +51,8 @@ All logic is in `docker_tasks/cli.py`; the script entry point is `docker_tasks.c
   unquoted `14.04` or `16` load as numbers and crash on `k.replace`.
 - Commands go to `exec_create` as plain strings without a shell, so redirects or `$(...)`
   need wrapping in `/bin/sh -c "..."`. Output is logged per line, prefixed with the short id.
+- `run_command` checks each exec's `ExitCode` via `exec_inspect` (`None` counts as failure).
+  All commands still run; `main` returns 1 if any failed, so cron/systemd see the failure.
 
 ## Nix
 
