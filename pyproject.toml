@@ -11,6 +11,10 @@ dependencies = [
     "pyyaml>=6.0.1",
 ]
 
+[project.urls]
+Repository = "https://github.com/reimundklain/docker-tasks"
+Issues = "https://github.com/reimundklain/docker-tasks/issues"
+
 [project.scripts]
 docker-tasks = "docker_tasks.cli:main"
 
