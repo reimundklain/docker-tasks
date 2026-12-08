@@ -17,9 +17,9 @@ plain file backup of `/var/lib/docker/volumes/` also contains consistent databas
 Requires Python 3.11 or newer and access to the Docker socket.
 
 ```sh
-pipx install git+https://github.com/reimundklain/docker_tasks
+pipx install git+https://github.com/reimundklain/docker-tasks
 # or
-uv tool install git+https://github.com/reimundklain/docker_tasks
+uv tool install git+https://github.com/reimundklain/docker-tasks
 ```
 
 On NixOS, use the [flake](#nixos).
@@ -84,7 +84,7 @@ The flake exports the package as `packages.<system>.default` and a NixOS module 
 ```nix
 # flake.nix of the host
 inputs.docker-tasks = {
-  url = "github:reimundklain/docker_tasks";
+  url = "github:reimundklain/docker-tasks";
   inputs.nixpkgs.follows = "nixpkgs";
 };
 ```
@@ -117,7 +117,7 @@ the patterns.
 To try the CLI without installing it:
 
 ```sh
-nix run github:reimundklain/docker_tasks -- --help
+nix run github:reimundklain/docker-tasks -- --help
 ```
 
 ## Development

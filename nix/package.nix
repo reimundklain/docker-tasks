@@ -38,7 +38,7 @@ python3Packages.buildPythonApplication {
 
   meta = {
     description = pyprojectToml.project.description;
-    homepage = "https://github.com/reimundklain/docker_tasks";
+    homepage = "https://github.com/reimundklain/docker-tasks";
     mainProgram = "docker-tasks";
   };
 }
