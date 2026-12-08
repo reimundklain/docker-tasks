@@ -6,11 +6,6 @@ import sys
 import yaml
 from docker.client import APIClient
 
-__title__ = "docker-tasks"
-__author__ = "Reimund Klain"
-__license__ = "BSD"
-__copyright__ = "Copyright 2023 - Reimund Klain"
-
 log = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 
