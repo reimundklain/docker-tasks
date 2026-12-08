@@ -30,6 +30,8 @@ uv run docker-tasks -c docker-tasks.yml -v      # run against the local Docker s
 
 CI (`.github/workflows/ci.yml`) runs `nix flake check`, `nix build` (`flake check` only evaluates
 the package, it does not build or test it) and all pre-commit hooks in the dev shell.
+Pushing a `v*` tag runs `release.yml`: CI, tag == `pyproject.toml` version check, `uv publish`
+via PyPI trusted publishing (environment `pypi`), then a GitHub release with `dist/*`.
 
 Running the CLI executes real commands in **every matching running container** on the host
 (the sample `docker-tasks.yml` includes a `pg_dump`). Don't run it to "try things out".
@@ -68,5 +70,5 @@ All logic is in `docker_tasks/cli.py`; the script entry point is `docker_tasks.c
 - pytest config lives in `pyproject.toml` with `python_files = ["tests.py"]`: only files named
   `tests.py` are collected.
 - Packaging uses the `uv_build` backend with a flat layout (`module-root = ""`). The version
-  lives only in `pyproject.toml`; bump it with `uv version <new>`. PyPI already has 0.1.1.
+  lives only in `pyproject.toml`; bump it with `uv version --bump <part>`. PyPI already has 0.1.1.
 - `dist/` keeps older builds, so `make publish` uploads only `dist/docker_tasks-<version>*`.

@@ -130,7 +130,20 @@ uv sync
 uv run pytest
 pre-commit install
 make build              # build sdist and wheel into dist/
-make publish            # upload the current version to PyPI
+make publish            # manual fallback: upload the current version to PyPI
+```
+
+### Releasing
+
+Pushing a `v*` tag runs `.github/workflows/release.yml`: it runs CI, checks that the tag matches
+the version in `pyproject.toml`, publishes to PyPI via trusted publishing, and creates a GitHub
+release with the built files.
+
+```sh
+uv version --bump patch
+git commit -am "chore: bump version to $(uv version --short)"
+git tag -a "v$(uv version --short)" -m "v$(uv version --short)"
+git push origin main "v$(uv version --short)"
 ```
 
 ## License
