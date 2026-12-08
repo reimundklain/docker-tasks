@@ -32,8 +32,3 @@ repos:
       - id: check-added-large-files
         args: ["--maxkb=1000"]
       #- id: flake8
-
-  - repo: https://github.com/pre-commit/mirrors-prettier
-    rev: v3.1.0
-    hooks:
-      - id: prettier

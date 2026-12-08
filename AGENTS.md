@@ -8,8 +8,8 @@ This file provides guidance to AI coding agents when working with code in this r
 container's image and tag against `docker-tasks.yml`, and runs the configured commands via
 `docker exec`. It does no scheduling itself; "periodic" means it is invoked from cron or a timer.
 
-Dev shell comes from `flake.nix` (`.envrc` → `use flake`): Python 3.14, uv, ruff, pre-commit,
-Node (for the prettier hook). uv may only use the shell's Python (`UV_PYTHON_PREFERENCE=only-system`,
+Dev shell comes from `flake.nix` (`.envrc` → `use flake`): Python 3.14, uv, ruff, pre-commit.
+uv may only use the shell's Python (`UV_PYTHON_PREFERENCE=only-system`,
 `UV_PYTHON_DOWNLOADS=never`), because uv-managed Python builds do not run on NixOS.
 The flake also exports `packages.<system>.default` and `nixosModules.default` (see [Nix](#nix)).
 
@@ -20,7 +20,7 @@ uv sync                                         # set up .venv from uv.lock
 uv run pytest                                   # all tests (`make tests`; `make test` is a no-op)
 uv run pytest tests.py::test_pattern_check      # single test
 uv lock --upgrade                               # update locked deps within pyproject bounds
-pre-commit run --all-files                      # ruff check --fix, ruff format, prettier
+pre-commit run --all-files                      # ruff check --fix, ruff format
 make build                                      # uv build → dist/
 make publish                                    # uv publish, current version's files only
 nix build                                       # Nix package, runs tests.py in checkPhase

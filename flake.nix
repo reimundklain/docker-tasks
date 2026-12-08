@@ -23,7 +23,6 @@
             uv
             ruff
             pre-commit
-            nodejs
           ];
 
           # uv-managed Python builds are generic Linux binaries that do not run on NixOS.
