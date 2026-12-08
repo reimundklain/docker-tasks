@@ -17,7 +17,7 @@ The flake also exports `packages.<system>.default` and `nixosModules.default` (s
 
 ```sh
 uv sync                                         # set up .venv from uv.lock
-uv run pytest                                   # all tests (`make tests`; `make test` is a no-op)
+uv run pytest                                   # all tests (`make tests`)
 uv run pytest tests.py::test_pattern_check      # single test
 uv lock --upgrade                               # update locked deps within pyproject bounds
 pre-commit run --all-files                      # ruff check --fix, ruff format

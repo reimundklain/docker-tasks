@@ -1,4 +1,4 @@
-.PHONY : build test publish
+.PHONY : build tests publish
 .DEFAULT_GOAL := build
 
 DIST_NAME := docker_tasks
