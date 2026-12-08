@@ -11,6 +11,7 @@ container's image and tag against `docker-tasks.yml`, and runs the configured co
 Dev shell comes from `flake.nix` (`.envrc` → `use flake`): Python 3.14, uv, ruff, pre-commit,
 Node (for the prettier hook). uv may only use the shell's Python (`UV_PYTHON_PREFERENCE=only-system`,
 `UV_PYTHON_DOWNLOADS=never`), because uv-managed Python builds do not run on NixOS.
+The flake also exports `packages.<system>.default` and `nixosModules.default` (see [Nix](#nix)).
 
 ## Commands
 
@@ -22,6 +23,8 @@ uv lock --upgrade                               # update locked deps within pypr
 pre-commit run --all-files                      # ruff check --fix, ruff format, prettier
 make build                                      # uv build → dist/
 make publish                                    # uv publish, current version's files only
+nix build                                       # Nix package, runs tests.py in checkPhase
+nix flake check                                 # evaluate all flake outputs
 uv run docker-tasks -c docker-tasks.yml -v      # run against the local Docker socket
 ```
 
@@ -39,9 +42,21 @@ All logic is in `docker_tasks/cli.py`; the script entry point is `docker_tasks.c
   `config["images"][name]`. Registry hosts with a port (`host:5000/img:tag`) split wrongly.
 - `parse_commands` turns each version key into an anchored regex (`.` literal, `*` → `.*`) and
   matches it against the tag (`latest` if none). Commands from **all** matching keys are
-  accumulated in YAML key order; there is no most-specific-wins.
+  accumulated in YAML key order; there is no most-specific-wins. Keys must be strings:
+  unquoted `14.04` or `16` load as numbers and crash on `k.replace`.
 - Commands go to `exec_create` as plain strings without a shell, so redirects or `$(...)`
   need wrapping in `/bin/sh -c "..."`. Output is logged per line, prefixed with the short id.
+
+## Nix
+
+- `nix/package.nix` builds with nixpkgs' `python3Packages`, not `uv.lock`, so pyproject lower
+  bounds must be satisfiable by nixpkgs. Name and version are read from `pyproject.toml`.
+  `postPatch` strips the literal `uv_build` range with `--replace-fail`; keep both in sync.
+  The source is a `lib.fileset` allowlist: add new build-relevant files there.
+- `nix/module.nix` provides `services.docker-tasks.{enable,package,settings,startAt}`. `settings`
+  becomes YAML via `pkgs.formats.yaml` (attribute names sorted, so command order is
+  alphabetical); a oneshot root service requires `docker.service`, `startAt` adds the timer.
+- Flakes only see git-tracked files: `git add -N` new files before `nix build`.
 
 ## Gotchas
 
