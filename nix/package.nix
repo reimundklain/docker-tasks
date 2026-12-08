@@ -12,7 +12,7 @@ python3Packages.buildPythonApplication {
     root = ../.;
     fileset = lib.fileset.unions [
       ../pyproject.toml
-      ../README.rst
+      ../README.md
       ../docker_tasks
       ../tests.py
     ];
