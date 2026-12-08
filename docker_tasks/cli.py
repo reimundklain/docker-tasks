@@ -1,11 +1,9 @@
-# -*- coding: utf-8 -*-
-
-import sys
-import logging
 import argparse
-import yaml
+import logging
 import re
+import sys
 
+import yaml
 from docker.client import APIClient
 
 __title__ = "docker-tasks"
@@ -54,9 +52,7 @@ def execute(c, config, container):
     app = config.get("images").get(image)
     if not app:
         log.debug(
-            "{}: image: '{}' version: '{}' name: '{}' command: '{}'".format(
-                sid, image, version, names, None
-            )
+            f"{sid}: image: '{image}' version: '{version}' name: '{names}' command: 'None'"
         )
         return
 
@@ -64,12 +60,8 @@ def execute(c, config, container):
 
     for command in commands:
         cmd = command
-        log.debug(
-            "{}: image: '{}' version: '{}' names: '{}'".format(
-                sid, image, version, names
-            )
-        )
-        log.debug("{}: command: '{}'".format(sid, command))
+        log.debug(f"{sid}: image: '{image}' version: '{version}' names: '{names}'")
+        log.debug(f"{sid}: command: '{command}'")
         e = c.exec_create(cid, cmd)
         for o in c.exec_start(e, stream=True):
             for l in o.splitlines():
@@ -85,8 +77,8 @@ def parse_commands(container, version, commands):
     :param commands:
     :return:
     """
-    for k in container.keys():
-        p = r"^%s$" % k.replace(".", r"\.").replace("*", ".*")
+    for k in container:
+        p = "^{}$".format(k.replace(".", r"\.").replace("*", ".*"))
         match = re.search(p, version or "latest")
         if match:
             commands += container.get(k)
