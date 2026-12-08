@@ -64,6 +64,6 @@ All logic is in `docker_tasks/cli.py`; the script entry point is `docker_tasks.c
   binary does not run on NixOS. ruff 0.17's broad default rule set applies, plus `I` (isort).
 - pytest config lives in `pyproject.toml` with `python_files = ["tests.py"]`: only files named
   `tests.py` are collected.
-- Packaging uses the `uv_build` backend with a flat layout (`module-root = ""`). Version
-  strings have drifted: `pyproject.toml` 0.1.1, `cli.py` 0.1.0, `__init__.py` 0.0.8.
+- Packaging uses the `uv_build` backend with a flat layout (`module-root = ""`). The version
+  lives only in `pyproject.toml`; bump it with `uv version <new>`. PyPI already has 0.1.1.
 - `dist/` keeps older builds, so `make publish` uploads only `dist/docker_tasks-<version>*`.
